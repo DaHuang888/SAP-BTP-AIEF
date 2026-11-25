@@ -1,0 +1,15 @@
+node_modules/
+gen/
+mta_archives/
+*.mtar
+.env*
+*.local.json
+default-env.json
+.cdsrc-private.json
+.cf/
+*.pem
+*.key
+*service-key*
+*.db
+*.log
+opencode.jsonc

@@ -1,0 +1,42 @@
+_schema-version: '3.3'
+ID: aief-catalog
+version: 0.1.0
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npm test
+        - npm run build
+modules:
+  - name: aief-catalog-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    requires:
+      - name: aief-catalog-auth
+      - name: aief-catalog-db
+  - name: aief-catalog-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: aief-catalog-db
+resources:
+  - name: aief-catalog-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      config:
+        xsappname: aief-catalog-${org}-${space}
+        tenant-mode: dedicated
+  - name: aief-catalog-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared

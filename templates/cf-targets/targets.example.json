@@ -1,0 +1,14 @@
+{
+  "DEV": {
+    "Api": "https://api.dev.example.invalid",
+    "Org": "dev-org",
+    "Space": "dev",
+    "SpaceGuid": "00000000-0000-0000-0000-000000000001"
+  },
+  "PROD": {
+    "Api": "https://api.prod.example.invalid",
+    "Org": "prod-org",
+    "Space": "prod",
+    "SpaceGuid": "00000000-0000-0000-0000-000000000002"
+  }
+}

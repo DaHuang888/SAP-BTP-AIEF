@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "btp-architect",
+  "share": "disabled",
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "external_directory": "deny",
+    "read": {
+      "*": "allow",
+      "**/.env*": "deny",
+      "**/*.local.json": "deny",
+      "**/*service-key*": "deny",
+      "**/default-env.json": "deny"
+    }
+  },
+  "mcp": {
+    "cap": {
+      "type": "local",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npx --yes @cap-js/mcp-server"
+      ],
+      "enabled": false
+    },
+    "fiori": {
+      "type": "local",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npx --yes @sap-ux/fiori-mcp-server fiori-mcp"
+      ],
+      "enabled": false
+    },
+    "ui5": {
+      "type": "local",
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npx --yes @ui5/mcp-server"
+      ],
+      "enabled": false
+    }
+  }
+}
