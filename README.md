@@ -19,4 +19,5 @@ npm start
 
 - [实施与发布手册](docs/implementation.md)
 - [MCP 与 Skills 清单](docs/mcp.md)
+- [首个 CAP/Fiori 项目代码参考](docs/references/material-categories.md)
 - [模板目录](templates/)

@@ -10,7 +10,7 @@ try {
     if ($agents.Count -ne 7 -or $config.default_agent -notin $agents.BaseName) { throw 'Agent layout mismatch.' }
     foreach ($agent in $agents) {
         $body = Get-Content -LiteralPath $agent.FullName -Raw
-        if ($body -notmatch '(?m)^mode: (primary|subagent)$' -or $body -notmatch '加载 `([a-z0-9-]+)`') { throw "Invalid agent $($agent.Name)" }
+        if ($body -notmatch '(?m)^mode: (primary|subagent)\r?$' -or $body -notmatch '加载 `([a-z0-9-]+)`') { throw "Invalid agent $($agent.Name)" }
         $skill = $Matches[1]
         if ((Get-Content -LiteralPath ".opencode/skills/$skill/SKILL.md" -Raw) -notmatch "(?m)^name: $skill\r?$") { throw "Invalid skill $skill" }
     }
