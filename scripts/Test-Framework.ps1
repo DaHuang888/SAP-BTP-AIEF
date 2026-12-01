@@ -14,8 +14,11 @@ try {
         $skill = $Matches[1]
         if ((Get-Content -LiteralPath ".opencode/skills/$skill/SKILL.md" -Raw) -notmatch "(?m)^name: $skill\r?$") { throw "Invalid skill $skill" }
     }
-    foreach ($server in $config.mcp.PSObject.Properties.Value) {
-        if ($server.type -ne 'local' -or $server.enabled -ne $false -or $server.command.Count -lt 2) { throw 'Invalid default MCP settings.' }
+    foreach ($name in @('cap', 'fiori', 'ui5')) {
+        $server = $config.mcp.servers.$name
+        if ($server.type -ne 'local' -or $server.disabled -ne $false -or $server.command.Count -lt 2) {
+            throw "Invalid default MCP settings for $name."
+        }
     }
     foreach ($scriptFile in Get-ChildItem -LiteralPath scripts -Filter *.ps1) {
         $parseErrors = $null
@@ -23,8 +26,16 @@ try {
         if ($parseErrors) { throw ($parseErrors -join "`n") }
     }
     if ($CheckOpenCode) {
-        & opencode debug config
-        if ($LASTEXITCODE) { throw 'OpenCode rejected the configuration.' }
+        $deadline = (Get-Date).AddSeconds(130)
+        do {
+            $status = & opencode mcp list | Out-String
+            if ($LASTEXITCODE) { throw 'OpenCode MCP check failed.' }
+            $pending = @('cap', 'fiori', 'ui5') | Where-Object { $status -notmatch "\b$_\s+connected\b" }
+            if (!$pending) { break }
+            Start-Sleep -Seconds 3
+        } while ((Get-Date) -lt $deadline)
+        Write-Output $status.TrimEnd()
+        if ($pending) { throw "MCP servers not connected: $($pending -join ', ')." }
     }
     Write-Output 'Framework checks passed.'
 } finally {

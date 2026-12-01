@@ -4,7 +4,7 @@
 
 ## Windows 快速开始
 
-准备 PowerShell 7.2+、Git、Node.js 22 或 24、npm 和 OpenCode v1。使用 OpenCode 支持的企业模型配置，凭证由操作员在本机配置。
+准备 PowerShell 7.2+、Git、Node.js 22.9+ 或 24、npm 和 OpenCode v2。使用 OpenCode 支持的企业模型配置，凭证由操作员在本机配置。CAP、Fiori 和 UI5 MCP 默认启动，首次启动需能从 npm 下载依赖。
 
 ```powershell
 pwsh -File scripts/Test-Framework.ps1 -CheckOpenCode

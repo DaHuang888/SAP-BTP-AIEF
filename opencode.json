@@ -15,35 +15,43 @@
     }
   },
   "mcp": {
-    "cap": {
-      "type": "local",
-      "command": [
-        "cmd.exe",
-        "/d",
-        "/c",
-        "npx --yes @cap-js/mcp-server"
-      ],
-      "enabled": false
+    "timeout": {
+      "startup": 120000
     },
-    "fiori": {
-      "type": "local",
-      "command": [
-        "cmd.exe",
-        "/d",
-        "/c",
-        "npx --yes @sap-ux/fiori-mcp-server fiori-mcp"
-      ],
-      "enabled": false
-    },
-    "ui5": {
-      "type": "local",
-      "command": [
-        "cmd.exe",
-        "/d",
-        "/c",
-        "npx --yes @ui5/mcp-server"
-      ],
-      "enabled": false
+    "servers": {
+      "cap": {
+        "type": "local",
+        "command": [
+          "cmd.exe",
+          "/d",
+          "/c",
+          "npx --yes --package=@cap-js/mcp-server@0.1.0 cds-mcp"
+        ],
+        "disabled": false,
+        "protocol": "legacy"
+      },
+      "fiori": {
+        "type": "local",
+        "command": [
+          "cmd.exe",
+          "/d",
+          "/c",
+          "npx --yes --package=@sap-ux/fiori-mcp-server@1.18.1 fiori-mcp"
+        ],
+        "disabled": false,
+        "protocol": "legacy"
+      },
+      "ui5": {
+        "type": "local",
+        "command": [
+          "cmd.exe",
+          "/d",
+          "/c",
+          "npx --yes --package=@ui5/mcp-server@0.3.3 ui5mcp"
+        ],
+        "disabled": false,
+        "protocol": "legacy"
+      }
     }
   }
 }
